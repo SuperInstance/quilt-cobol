@@ -2,6 +2,8 @@
 
 > **Quilt in the language that processed every paycheck in the 20th century.** COBOL was designed in 1959 by a committee of people who wanted a language that businesspeople could read. They gave it *divisions* — IDENTIFICATION, ENVIRONMENT, DATA, PROCEDURE — each one a separate layer of the program. When you express the Quilt cell model in COBOL, the cells don't just have types; they have *layers*. The hierarchy is in the language, not in your code.
 
+> **Status:** this repo is a design essay. There is no COBOL code here yet, only the sketches below, and they have not been compiled or run.
+
 <p align="center">
   <img src="assets/splash.png" alt="quilt-cobol: the cell model is older than spreadsheets" width="800">
 </p>
@@ -15,9 +17,7 @@
 </p>
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![version](https://img.shields.io/badge/version-0.1.0-orange.svg)](./cobol-build.toml)
 [![cobol](https://img.shields.io/badge/language-COBOL-navy.svg)](https://en.wikipedia.org/wiki/COBOL)
-[![mainframe](https://img.shields.io/badge/runs%20on-mainframes-darkgreen.svg)](#)
 [![y2k](https://img.shields.io/badge/Y2K--survivor-orange.svg)](#)
 
 ---
@@ -32,7 +32,7 @@ The structure is *divisions*. The IDENTIFICATION DIVISION says who the program i
 
 A Quilt cell in COBOL is not a struct. It is a *data item* in the DATA DIVISION, with a *paragraph* in the PROCEDURE DIVISION that knows how to compute it. The reactive engine is a paragraph that says "go recompute the dependents of this data item." COBOL programmers were doing reactive cells in 1960. They called them *records* and *paragraphs*.
 
-This repo is the polyformalism port of Quilt to COBOL. The same model, expressed in the language that is older than most languages — and still running the world's banks, airlines, and governments. The polyformalism insight: **the cell model is older than spreadsheets; COBOL programmers were doing it in 1960**.
+This repo is the design for a polyformalism port of Quilt to COBOL. The same model, expressed in the language that is older than most languages — and still running the world's banks, airlines, and governments. The polyformalism insight: **the cell model is older than spreadsheets; COBOL programmers were doing it in 1960**.
 
 ## ✦ The philosophy
 
@@ -213,7 +213,7 @@ COBOL has no JSON. Records are fixed-format. Data interchange is done with comma
 
 ## ✦ Deeper understanding
 
-After implementing Quilt in COBOL, the following insights emerge:
+From thinking Quilt through in COBOL, the following insights emerge:
 
 1. **The cell model is older than the spreadsheet.** VisiCalc was 1979. COBOL's records with paragraph-driven recomputation were 1959. The polyformalism insight: *the cell model is older than the spreadsheet; spreadsheets just made it visual*.
 
@@ -265,6 +265,8 @@ If you've ever wondered what a reactive engine looked like before spreadsheets. 
 This is for you.
 
 COBOL is the language that says: the cell model is older than you think. The hierarchy is older than you think. The reactive engine is older than you think. The polyformalism insight: *we are not inventing a new model; we are rediscovering an old one*.
+
+For Quilt code that runs today, see [quilt](https://github.com/SuperInstance/quilt).
 
 ## ✦ License
 
